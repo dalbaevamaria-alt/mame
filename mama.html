@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Любимой мамочке</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #faf6f1;
+    --blush: #f3e4dd;
+    --peach: #f7d9c4;
+    --coral: #d98c7a;
+    --coral-soft: #e8b4a6;
+    --ink: #4a4040;
+    --ink-soft: #8a7c7a;
+    --white: #fffdfb;
+  }
+
+  body {
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #faf6f1 0%, #f7ede6 50%, #faf6f1 100%);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== Шапка ===== */
+  header {
+    text-align: center;
+    padding: 100px 24px 60px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .subtitle {
+    margin-top: 24px;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--coral-soft);
+    margin: 36px auto 0;
+  }
+
+  /* ===== Лента ===== */
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--ink);
+    margin: 80px 0 60px;
+  }
+  .timeline {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: var(--coral-soft);
+    opacity: 0.5;
+  }
+
+  .step {
+    position: relative;
+    width: 50%;
+    padding: 28px 44px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .step:nth-child(odd) {
+    left: 0;
+    text-align: right;
+  }
+  .step:nth-child(even) {
+    left: 50%;
+    text-align: left;
+  }
+  .step::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 9px; height: 9px;
+    background: var(--white);
+    border: 1px solid var(--coral);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .step:nth-child(odd)::after  { right: -5px; }
+  .step:nth-child(even)::after { left: -5px; }
+
+  .photo {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 12px 32px rgba(180, 130, 110, 0.18);
+    margin-bottom: 18px;
+    transition: transform 0.5s ease;
+    filter: saturate(0.92) contrast(1.02);
+  }
+  .step:nth-child(odd) .photo  { margin-left: auto; }
+  .step:nth-child(even) .photo { margin-right: auto; }
+  .photo:hover { transform: scale(1.02); }
+
+  .age {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .step p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== Связки ===== */
+  .interlude {
+    width: 100%;
+    text-align: center;
+    padding: 6px 24px 22px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .interlude.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .interlude p {
+    display: inline-block;
+    max-width: 520px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    padding: 0 12px;
+  }
+
+  /* ===== Благодарность ===== */
+  .thanks {
+    max-width: 640px;
+    margin: 90px auto;
+    padding: 56px 40px;
+    background: var(--white);
+    border-radius: 2px;
+    box-shadow: 0 20px 50px rgba(180, 130, 110, 0.12);
+    text-align: center;
+    position: relative;
+  }
+  .thanks::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--blush);
+    pointer-events: none;
+  }
+  .thanks h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .thanks p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #5f5553;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .thanks .sign {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--coral);
+  }
+
+  /* ===== Карточки ===== */
+  .love-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--ink);
+    margin: 60px 0 45px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 2px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(180, 130, 110, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(180, 130, 110, 0.18);
+  }
+  .card .emoji { font-size: 28px; display: block; margin-bottom: 14px; opacity: 0.85; }
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+  }
+  .card p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; font-weight: 300; }
+
+  /* ===== Финал ===== */
+  .final {
+    text-align: center;
+    padding: 50px 24px 120px;
+  }
+  .final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .magic-btn {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--coral);
+    border: none;
+    border-radius: 50px;
+    padding: 18px 44px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(217, 140, 122, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .magic-btn:hover {
+    transform: translateY(-2px);
+    background: #c97d6b;
+    box-shadow: 0 12px 30px rgba(217, 140, 122, 0.45);
+  }
+  .magic-btn:active { transform: translateY(0); }
+
+  .final-message {
+    margin-top: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--coral);
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .final-message.show { opacity: 1; }
+
+  .confetti {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 700px) {
+    header { padding: 70px 20px 40px; }
+    .timeline::before { left: 16px; }
+    .step {
+      width: 100%;
+      left: 0 !important;
+      text-align: left !important;
+      padding: 20px 12px 20px 48px;
+    }
+    .step::after {
+      left: 12px !important;
+      right: auto !important;
+    }
+    .step:nth-child(odd) .photo,
+    .step:nth-child(even) .photo {
+      margin-left: 0;
+      margin-right: auto;
+    }
+    .thanks { padding: 40px 24px; margin: 60px 20px; }
+    .thanks::before { inset: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header>
+ <p class="eyebrow">Для самой родной</p>
+<h1>Любимой <em>мамочке</em></h1>
+<p class="subtitle">Ты у меня одна такая. И спасибо тебе за всё.</p>
+  <div class="divider"></div>
+</header>
+
+<!-- Лента -->
+<h2 class="timeline-title">Как я росла</h2>
+<div class="timeline">
+
+  <div class="step">
+    <img class="photo" src="photos/1.jpg" alt="Детство, до 4 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=Детство+1'">
+    <span class="age">до 4 лет</span>
+    <h3>Совсем малышка</h3>
+    <p>Я ещё ничего не умела, а ты уже всё знала. И держала меня так, будто я самое хрупкое на свете.</p>
+  </div>
+
+  <div class="interlude">
+    <p>Ты учила меня всему по чуть-чуть: ложку держать, «мама» говорить, темноты не бояться…</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/2.jpg" alt="Детство, до 4 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=Детство+2'">
+    <span class="age">до 4 лет</span>
+    <h3>Первые «почему»</h3>
+    <p>Мир был огромный, а твоя рука — маленькая и тёплая. Я её помню до сих пор.</p>
+  </div>
+
+  <div class="interlude">
+    <p>Сказки на ночь, смех до упаду, коленки в зелёнке. Детство пахло твоими духами и чаем.</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/3.jpg" alt="Детство, до 4 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=Детство+3'">
+    <span class="age">до 4 лет</span>
+    <h3>Маленькая я</h3>
+    <p>Ты заплетала мне косички, а я крутилась. Ты ворчала, но всё равно заплетала.</p>
+  </div>
+
+  <div class="interlude">
+    <p>И вот уже белые банты больше меня и первый звонок…</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/4.jpg" alt="Первый класс, 6 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=6+лет'">
+    <span class="age">6 лет</span>
+    <h3>Первый класс</h3>
+    <p>Я ужасно волновалась. Ты держала меня за руку и говорила, что всё будет хорошо. И правда ведь.</p>
+  </div>
+
+  <div class="interlude">
+    <p>Потом я стала постарше. Спорила, обижалась, хлопала дверью. А ты всё равно ждала с ужином.</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/5.jpg" alt="7 класс, Питер, 13 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=13+лет'">
+    <span class="age">13 лет</span>
+    <h3>Питер, 7 класс</h3>
+    <p>Помнишь этот город? Я всё боялась потеряться, а ты просто взяла меня за руку. Как в детстве.</p>
+  </div>
+
+  <div class="interlude">
+    <p>И как-то незаметно подошёл выпускной. Первый, из девятого…</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/6.jpg" alt="Выпускной из 9 класса, 15 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=15+лет'">
+    <span class="age">15 лет</span>
+    <h3>Выпускной</h3>
+    <p>Я делала вид, что уже взрослая. А ты смотрела и плакала. Я видела, мам.</p>
+  </div>
+
+  <div class="interlude">
+    <p>А теперь мне семнадцать. Я уже почти большая — но всё ещё твоя.</p>
+  </div>
+
+  <div class="step">
+    <img class="photo" src="photos/7.jpg" alt="Этим летом, 17 лет"
+         onerror="this.src='https://via.placeholder.com/300?text=17+лет'">
+    <span class="age">17 лет</span>
+    <h3>Этим летом</h3>
+    <p>Ты всё ещё гладишь меня по голове, когда думаешь, что я не замечаю. Я замечаю. Всегда.</p>
+  </div>
+
+</div>
+<!-- Благодарность -->
+<section class="thanks">
+  <h2>Спасибо тебе</h2>
+  <p>Спасибо за бессонные ночи и тёплые объятия, за терпение и веру в меня, за то, что всегда знала, что сказать, когда было трудно.</p>
+  <p>За все те мелочи, которые ты делала каждый день и которые я стала ценить только сейчас. За то, что ты моя мама.</p>
+  <p class="sign">Я люблю тебя</p>
+</section>
+
+<!-- За что люблю -->
+<h2 class="love-title">За что я тебя люблю</h2>
+<div class="cards">
+  <div class="card">
+    <span class="emoji">🤍</span>
+    <h3>За объятия</h3>
+    <p>В них всегда спокойно. Даже когда весь мир рушится.</p>
+  </div>
+  <div class="card">
+    <span class="emoji">🍃</span>
+    <h3>За твою еду</h3>
+    <p>Ни один ресторан так не пахнет домом.</p>
+  </div>
+  <div class="card">
+    <span class="emoji">💬</span>
+    <h3>За разговоры</h3>
+    <p>Ты умеешь слушать так, что становится легче.</p>
+  </div>
+  <div class="card">
+    <span class="emoji">✨</span>
+    <h3>За веру в меня</h3>
+    <p>Ты всегда знала, что у меня получится. Даже когда я сама не верила.</p>
+  </div>
+  <div class="card">
+    <span class="emoji">🌙</span>
+    <h3>За смех</h3>
+    <p>За наши шутки, которые понимаем только мы вдвоём.</p>
+  </div>
+  <div class="card">
+    <span class="emoji">🌷</span>
+    <h3>Просто за то, что ты есть</h3>
+    <p>Всё остальное — уже не так важно.</p>
+  </div>
+</div>
+<!-- Финал -->
+<section class="final">
+  <h2>Нажми на сердечко</h2>
+  <button class="magic-btn" id="magicBtn">Нажми меня</button>
+  <p class="final-message" id="finalMsg">Мама, я тебя люблю</p>
+</section>
+
+<script>
+  /* ===== Появление при прокрутке ===== */
+  const steps = document.querySelectorAll('.step, .interlude');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  steps.forEach(step => observer.observe(step));
+
+  /* ===== Кнопка с лепестками ===== */
+  document.getElementById('magicBtn').addEventListener('click', () => {
+    document.getElementById('finalMsg').classList.add('show');
+    const petals = ['🌸','🌷','🌼','🤍','✨'];
+    for (let i = 0; i < 30; i++) {
+      const c = document.createElement('span');
+      c.className = 'confetti';
+      c.textContent = petals[Math.floor(Math.random() * petals.length)];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = (3 + Math.random() * 3) + 's';
+      c.style.animationDelay = (Math.random() * 0.6) + 's';
+      c.style.fontSize = (14 + Math.random() * 16) + 'px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6500);
+    }
+  });
+</script>
+
+</body>
+</html>
